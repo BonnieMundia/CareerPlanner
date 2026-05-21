@@ -1,0 +1,288 @@
+.job-card {
+  background: var(--bg-primary);
+  border: 1px solid var(--separator);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+.job-card:hover {
+  border-color: rgba(255,255,255,0.15);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.job-card.dismissed {
+  opacity: 0.35;
+}
+
+/* Card top row */
+.job-card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.company-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+  border: 1px solid var(--separator);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.company-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 6px;
+}
+
+.job-card-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.job-title {
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+  margin-bottom: 3px;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.company-name {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Match badge */
+.match-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 2px;
+}
+
+.match-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  position: relative;
+}
+
+.match-circle.excellent { background: var(--green-tint);  color: var(--green);  border: 2px solid var(--green);  }
+.match-circle.good      { background: var(--blue-tint);   color: var(--blue);   border: 2px solid var(--blue);   }
+.match-circle.possible  { background: var(--orange-tint); color: var(--orange); border: 2px solid var(--orange); }
+.match-circle.low       { background: var(--bg-secondary); color: var(--text-tertiary); border: 2px solid var(--separator); }
+
+.match-label {
+  font-size: 9px;
+  font-weight: var(--weight-semibold);
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+/* Card info row */
+.job-card-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+}
+
+.info-item svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* Skill chips row */
+.skill-chips {
+  display: flex;
+  gap: var(--space-1);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-4);
+}
+
+.skill-chip {
+  font-size: var(--text-xs);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  font-weight: var(--weight-medium);
+}
+
+.skill-chip.matched {
+  background: var(--green-tint);
+  color: var(--green);
+}
+
+.skill-chip.unmatched {
+  background: var(--bg-secondary);
+  color: var(--text-tertiary);
+}
+
+/* Card actions */
+.job-card-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: var(--text-tertiary);
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.action-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+.action-btn:hover {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.action-btn.save-btn.saved {
+  color: var(--orange);
+}
+
+.action-btn.apply-btn {
+  background: var(--blue-tint);
+  color: var(--blue);
+  margin-left: auto;
+}
+
+.action-btn.apply-btn:hover {
+  background: var(--blue);
+  color: white;
+}
+
+/* Expanded detail panel */
+.job-detail-panel {
+  display: none;
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--separator);
+  animation: fadeSlideIn 0.2s both;
+}
+
+.job-detail-panel.open {
+  display: block;
+}
+
+.ai-summary-section {
+  margin-bottom: var(--space-4);
+}
+
+.ai-summary-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--text-secondary);
+}
+
+.ai-summary-header svg {
+  width: 15px;
+  height: 15px;
+  color: var(--blue);
+}
+
+.ai-summary-content {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.match-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.match-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.match-row-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.match-row-icon.check { color: var(--green); }
+.match-row-icon.x     { color: var(--red);   }
+.match-row-icon.info  { color: var(--blue);  }
+
+.match-row-text { color: var(--text-secondary); line-height: 1.5; }
+.match-row-text strong { color: var(--text-primary); font-weight: var(--weight-medium); }
+
+/* Source badge */
+.source-badge {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.source-remotive  { background: rgba(94, 92, 230, 0.15); color: var(--indigo); }
+.source-arbeitnow { background: rgba(64, 200, 224, 0.15); color: var(--teal); }
+.source-jobicy    { background: rgba(48, 209, 88, 0.15);  color: var(--green); }
+.source-himalayas { background: rgba(10, 132, 255, 0.15); color: var(--blue); }
+.source-mock      { background: var(--bg-secondary); color: var(--text-tertiary); }

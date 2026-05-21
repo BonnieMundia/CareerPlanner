@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd \"c:\\\\Users\\\\bonfa\\\\Documents\\\\GitHub\\\\CareerPlanner\" && mkdir -p src/styles src/modules src/utils public)"
+    ],
+    "additionalDirectories": [
+      "c:\\Users\\bonfa\\Documents\\GitHub\\CareerPlanner\\src"
+    ]
+  }
+}
